@@ -1,3 +1,4 @@
+
 package com.dupemod;
 
 import com.mojang.brigadier.Command;
@@ -9,7 +10,6 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.permissions.Permissions;
 import net.minecraft.world.item.ItemStack;
 
 public class DupeMod implements ModInitializer {
@@ -18,8 +18,6 @@ public class DupeMod implements ModInitializer {
     public void onInitialize() {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
                 dispatcher.register(Commands.literal("dupe")
-                        // Same permission level as /give. Delete this line to let everyone use it.
-                        .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
                         .executes(DupeMod::dupe)));
     }
 
@@ -36,12 +34,9 @@ public class DupeMod implements ModInitializer {
         final int amount = held.getCount();
         final Component name = held.getHoverName();
 
-        // Copy of the stack (keeps enchantments, names, shulker contents, etc.).
-        // The inventory fills the held stack first, then other partial stacks, then empty slots.
         ItemStack extra = held.copy();
         player.getInventory().add(extra);
 
-        // Inventory full? Drop whatever didn't fit at the player's feet.
         if (!extra.isEmpty()) {
             player.drop(extra, false);
         }
