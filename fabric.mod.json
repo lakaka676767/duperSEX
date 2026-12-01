@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "dupemod",
+  "version": "${version}",
+  "name": "Dupe Mod",
+  "description": "Adds /dupe, which doubles the item stack in your main hand.",
+  "authors": [],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.dupemod.DupeMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
